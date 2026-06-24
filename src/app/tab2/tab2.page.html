@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Produtos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card *ngIf="current">
+    <img [src]="current.image" [alt]="current.title"
+         style="width:100%; height:220px; object-fit:contain; padding:16px;" />
+    <ion-card-header>
+      <ion-card-title>{{ current.title }}</ion-card-title>
+      <ion-card-subtitle>{{ current.category | titlecase }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p>{{ current.description }}</p>
+      <p><strong>Preço:</strong> R$ {{ current.price }}</p>
+      <p><strong>ID:</strong> {{ current.id }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <div style="display:flex; justify-content:space-between; margin-top:16px;">
+    <ion-button [disabled]="currentIndex === 0" (click)="prev()">
+      <ion-icon slot="icon-only" name="chevron-back"></ion-icon>
+    </ion-button>
+    <span style="align-self:center; font-weight:bold;">
+    {{ products.length > 0 ? (currentIndex + 1) + ' / ' + products.length : 'Carregando...' }}
+    </span>
+    <ion-button [disabled]="currentIndex === products.length - 1" (click)="next()">
+      <ion-icon slot="icon-only" name="chevron-forward"></ion-icon>
+    </ion-button>
+  </div>
+</ion-content>
